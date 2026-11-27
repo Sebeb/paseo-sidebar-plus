@@ -19,7 +19,7 @@ An enhanced custom sidebar view for Paseo with colorful provider icons for open 
 ### From GitHub
 
 ```bash
-paseo plugin add git:<your-github-username>/paseo-sidebar-plus
+paseo plugin add git:sawyerfeng/paseo-sidebar-plus
 ```
 
 ### Local development

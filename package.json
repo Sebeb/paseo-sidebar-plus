@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "description": "Enhanced Paseo sidebar with colorful conversation and terminal icons, live running list, search, and quick workspace actions.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sawyerfeng/paseo-sidebar-plus.git"
+  },
   "license": "MIT",
   "files": [
     "paseo-plugin.json",
