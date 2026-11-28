@@ -7,7 +7,11 @@ export type DisplayMode = z.infer<typeof DisplayModeSchema>;
 export const MaxPerProjectSchema = z.enum(["5", "10", "all"]);
 export type MaxPerProject = z.infer<typeof MaxPerProjectSchema>;
 
+export const SortOrderSchema = z.enum(["activity", "name"]);
+export type SortOrder = z.infer<typeof SortOrderSchema>;
+
 export const PreferencesSchema = z.object({
+  sortOrder: SortOrderSchema.default("activity"),
   displayMode: DisplayModeSchema.default("grouped"),
   colorIcons: z.boolean().default(true),
   showSingleCount: z.boolean().default(false),
@@ -29,13 +33,17 @@ export const DEFAULT_PREFERENCES: Preferences = PreferencesSchema.parse({});
 export const displayPreferences = defineSettings({
   id: "display",
   scope: "device",
-  version: 6,
+  version: 7,
   schema: PreferencesSchema,
   migrate(values) {
     if (values && typeof values === "object") {
       const record = values as Record<string, unknown>;
       return {
         ...DEFAULT_PREFERENCES,
+        sortOrder:
+          record.sortOrder === "activity" || record.sortOrder === "name"
+            ? record.sortOrder
+            : DEFAULT_PREFERENCES.sortOrder,
         displayMode:
           record.displayMode === "individual" || record.displayMode === "grouped"
             ? record.displayMode

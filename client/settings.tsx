@@ -15,8 +15,14 @@ import {
   type DisplayMode,
   type MaxPerProject,
   type Preferences,
+  type SortOrder,
 } from "../shared/preferences";
 import { getProviderVisual, getTerminalIcon, PREVIEW_PROVIDERS } from "./icons";
+
+const SORT_ORDER_OPTIONS: readonly { label: string; value: SortOrder }[] = [
+  { label: "按最近活跃排序（项目与工作区均最新置顶）", value: "activity" },
+  { label: "项目按名称排序（工作区按最近活跃）", value: "name" },
+];
 
 const DISPLAY_MODE_OPTIONS: readonly { label: string; value: DisplayMode }[] = [
   { label: "按类型聚合（如 Antigravity 2）", value: "grouped" },
@@ -65,6 +71,14 @@ export function DisplaySettingsScreen({ theme }: PluginSurfaceProps) {
     <>
       <SettingsSection title="侧边栏视图">
         <SettingsCard>
+          <SettingsSelect
+            label="排序方式"
+            hint="默认将最近活跃的项目与正在运行/刚发言的工作区自动排在最前面。"
+            value={settings.values.sortOrder}
+            options={SORT_ORDER_OPTIONS}
+            disabled={settings.saving}
+            onValueChange={(sortOrder) => update({ sortOrder })}
+          />
           <SettingsSwitch
             label="顶部显示「正在运行」区"
             hint="在项目列表最上方置顶展示正在运行和等待审批的对话，方便一键直达。"

@@ -1568,16 +1568,36 @@ function SidebarCore({
 
   const allActiveWorkspaces = useWorkspaces({
     where: (item) => !item.background,
+    orderBy: compareWorkspaceRecency,
     groupBy: (item) => item.project.key,
   });
 
-  const nonEmptyProjectKeys = useMemo(() => {
+  const { nonEmptyProjectKeys, projectActivityRank } = useMemo(() => {
     const set = new Set<string>();
+    const rank = new Map<string, number>();
+    let idx = 0;
     for (const group of allActiveWorkspaces) {
-      if (group.items.length > 0) set.add(group.key);
+      if (group.items.length > 0) {
+        set.add(group.key);
+        rank.set(group.key, idx++);
+      }
     }
-    return set;
+    return { nonEmptyProjectKeys: set, projectActivityRank: rank };
   }, [allActiveWorkspaces]);
+
+  const orderedProjects = useMemo(() => {
+    if (prefs.sortOrder === "name") return projects;
+    return [...projects].sort((left, right) => {
+      const leftRank = projectActivityRank.get(left.key);
+      const rightRank = projectActivityRank.get(right.key);
+      if (leftRank !== undefined && rightRank !== undefined) {
+        return leftRank - rightRank;
+      }
+      if (leftRank !== undefined) return -1;
+      if (rightRank !== undefined) return 1;
+      return 0;
+    });
+  }, [projects, prefs.sortOrder, projectActivityRank]);
 
   const emptyProjectCount = useMemo(() => {
     let count = 0;
@@ -1848,7 +1868,7 @@ function SidebarCore({
         ) : null}
 
         {/* Projects */}
-        {projects.map((reference, index) => (
+        {orderedProjects.map((reference, index) => (
           <ProjectSection
             key={reference.key}
             reference={reference}

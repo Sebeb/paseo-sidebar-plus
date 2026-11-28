@@ -1,6 +1,6 @@
 {
   "name": "paseo-sidebar-plus",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Enhanced Paseo sidebar with colorful conversation and terminal icons, live running list, search, and quick workspace actions.",
   "repository": {

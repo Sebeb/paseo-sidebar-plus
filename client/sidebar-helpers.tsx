@@ -91,18 +91,32 @@ export function getWorkspaceDotColor(
   }
 }
 
+function getWorkspaceActiveBoost(
+  indicator?: "needs_input" | "failed" | "running" | "attention" | "done",
+): number {
+  if (indicator === "needs_input") return 2;
+  if (indicator === "running") return 1;
+  return 0;
+}
+
 export function compareWorkspaceRecency(
   left: {
+    readonly indicator?: "needs_input" | "failed" | "running" | "attention" | "done";
     readonly lastPromptAt: string | null;
     readonly createdAt: string | null;
     readonly name: string;
   },
   right: {
+    readonly indicator?: "needs_input" | "failed" | "running" | "attention" | "done";
     readonly lastPromptAt: string | null;
     readonly createdAt: string | null;
     readonly name: string;
   },
 ): number {
+  const boostDiff =
+    getWorkspaceActiveBoost(right.indicator) - getWorkspaceActiveBoost(left.indicator);
+  if (boostDiff !== 0) return boostDiff;
+
   const leftTime = left.lastPromptAt ?? left.createdAt ?? "";
   const rightTime = right.lastPromptAt ?? right.createdAt ?? "";
   if (leftTime !== rightTime) {

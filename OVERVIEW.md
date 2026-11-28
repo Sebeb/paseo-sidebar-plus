@@ -8,7 +8,7 @@ The plugin registers a client-only **Sidebar Plus** view (selected under Setting
 
 - Sticky search bar across workspace titles, project names, and Git branches, paired with a one-click collapse/expand all projects control.
 - Top running section listing conversations that are actively running, executing background work, or waiting for approval, with direct navigation.
-- Project sections separated by dividers, with running counts, automatic hiding of empty projects, and configurable per-project workspace pagination.
+- Project sections separated by dividers, sorted by most recent workspace activity by default (or alphabetically by project name), with running counts, automatic hiding of empty projects, and configurable per-project workspace pagination.
 - Workspace cards showing status indicators, host names, Git branches, relative activity times, an unread finished indicator that clears once opened, quick pin/unpin controls, a dedicated clickable row of brand-colored provider and terminal icons below the host name, and an expandable drawer listing individual conversation titles and terminals (with one-click terminal close).
 
 Built-in provider icons cover Claude, Antigravity, Codex (OpenAI), Gemini, GitHub Copilot, OpenCode, DeepSeek, Pi / Oh My Pi, Muse, and Cursor, with a fallback icon for other providers.
